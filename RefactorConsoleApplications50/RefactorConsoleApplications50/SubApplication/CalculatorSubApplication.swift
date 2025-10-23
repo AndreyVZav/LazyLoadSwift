@@ -6,9 +6,15 @@
 //
 
 class CalculatorSubApplication: SubApplication {
+    init() {
+        super.init(
+            command: "c",
+            description: "запустить калькулятор",
+            wellcomeMessage: "Добро пожаловать в подпрограмму калькулятор.")
+    }
     
-    override var command: String { "c" }
-    override var description: String { "запустить калькулятор" }
+    //    override var command: String { "c" }
+    //    override var description: String { "запустить калькулятор" }
     
     private var history: [String] = []
     

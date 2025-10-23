@@ -6,8 +6,29 @@
 //
 
 class SubApplication {
-    var command: String { "" }
-    var description: String { "" }
     
-    func run() {}
+    let command: String
+    let description: String
+    let wellcomeMessage: String
+    
+    init(command: String, description: String, wellcomeMessage: String) {
+        self.command = command
+        self.description = description
+        self.wellcomeMessage = wellcomeMessage
+    }
+    
+    
+        func run() {
+            print(wellcomeMessage)
+            
+            while true {
+                
+                print("")
+                print("---------------------------------------------------------")
+                print("")
+            }
+        }
+        
+    
+    
 }

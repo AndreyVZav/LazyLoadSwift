@@ -6,8 +6,16 @@
 //
 
 class TicTackToeSubApplication: SubApplication {
-    override var command: String { "ttt" }
-    override var description: String { "запустить крестики нолики" }
+    
+    init() {
+        super.init(
+            command: "ttt",
+            description: "запустить крестики нолики",
+            wellcomeMessage: "Добро пожаловать в подпрограмму крестики нолики")
+    }
+    
+//    override var command: String { "ttt" }
+//    override var description: String { "запустить крестики нолики" }
     
     private let symbols = (
         empty: " ",

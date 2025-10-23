@@ -7,8 +7,15 @@
 import Foundation
 
 class ExitSubApplication: SubApplication {
-    override var command: String { "q" }
-    override var description: String { "выйти из приложения" }
+    init() {
+        super.init(
+            command: "q",
+            description: "выйти из приложения",
+            wellcomeMessage: "Прощай!")
+    }
+    
+    //    override var command: String { "q" }
+    //    override var description: String { "выйти из приложения" }
     
     override func run() {
         exit(0)
