@@ -27,18 +27,18 @@ class TicTackToeSubApplication: SubApplication {
     override func runAction() -> SubApplicationActionRESULT{
 //        print("Добро пожаловать в подпрограмму крестики нолики")
         
-            let player1Name = getDataFromUser(description: "Введите имя первого игрока")
+        let player1Name = UserDataProvider.string("Введите имя первого игрока")
             guard player1Name.count != 0 else {
                 print("Вы ввели неверное имя первого игрока")
                 return .resume
             }
-            let player2Name = getDataFromUser(description: "Введите имя второго игрока")
+            let player2Name = UserDataProvider.string("Введите имя второго игрока")
             guard player2Name.count != 0 else {
                 print("Вы ввели неверное имя второго игрока")
                 return .resume
             }
-            let fieldSize = getDataFromUser(description: "Введите размер игрового поля")
-            guard let fieldSize = Int(fieldSize), fieldSize > 0 else {
+            let fieldSize = UserDataProvider.int("Введите размер игрового поля")
+            guard fieldSize > 0 else {
                 print("Вы ввели неверный размер игрового поля")
                 return .resume
             }
@@ -84,7 +84,7 @@ class TicTackToeSubApplication: SubApplication {
                 print("Игра окончилась вничью")
             }
             
-            let shouldStartNewGame = getDataFromUser(description: "Если хотите начать новую игру, введите - да")
+            let shouldStartNewGame = UserDataProvider.string("Если хотите начать новую игру, введите - да")
         
         return shouldStartNewGame == "да" ? .resume : .exit
             
@@ -200,13 +200,13 @@ class TicTackToeSubApplication: SubApplication {
         let fieldSize = field.count
         while true {
             print("\(playerName) делает ход:")
-            let row = getDataFromUser(description: "Введите номер строки")
-            guard let row = Int(row), row > 0, row <= fieldSize else {
+            let row = UserDataProvider.int("Введите номер строки")
+            guard row > 0, row <= fieldSize else {
                 print("Введен неверный номер строки")
                 continue
             }
-            let column = getDataFromUser(description: "Введите номер столбца")
-            guard let column = Int(column), column > 0, column <= fieldSize else {
+            let column = UserDataProvider.int("Введите номер столбца")
+            guard column > 0, column <= fieldSize else {
                 print("Введен неверный номер столбца")
                 continue
             }

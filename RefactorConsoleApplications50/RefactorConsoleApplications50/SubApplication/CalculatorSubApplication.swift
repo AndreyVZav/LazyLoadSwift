@@ -20,7 +20,7 @@ class CalculatorSubApplication: SubApplication {
     
     override func runAction() -> SubApplicationActionRESULT {
         //       print("Добро пожаловать в подпрограмму калькулятор.")
-        let action = getDataFromUser(description: "Что вы хотите сделать: c - расчет примера. h - просмотр истории. q - закрыть калькулятор.")
+        let action = UserDataProvider.string("Что вы хотите сделать: c - расчет примера. h - просмотр истории. q - закрыть калькулятор.")
         switch action {
         case "c":
             calculate()
@@ -42,23 +42,15 @@ class CalculatorSubApplication: SubApplication {
     }
     
     private func calculate() {
-        let operation = getDataFromUser(description: "Выберите операцию: +, -, * или /")
+        let operation = UserDataProvider.string("Выберите операцию: +, -, * или /")
         guard operation == "+" || operation == "-" || operation == "*" || operation == "/" else {
             print("Вы ввели неверную операцию.")
             return
         }
         
-        let firstNumber = getDataFromUser(description: "Введите целое число:")
-        guard let firstNumber = Int(firstNumber) else {
-            print("Вы ввели неверное число")
-            return
-        }
+        let firstNumber = UserDataProvider.int("Введите целое число:")
         
-        let secondNumber = getDataFromUser(description: "Введите второе число:")
-        guard let secondNumber = Int(secondNumber) else {
-            print("Вы ввели неверное число")
-            return
-        }
+        let secondNumber = UserDataProvider.int("Введите второе число:")
         
         let example = String(firstNumber) + " " + operation + " " + String(secondNumber)
         print("Идет вычисление примера: " + example)

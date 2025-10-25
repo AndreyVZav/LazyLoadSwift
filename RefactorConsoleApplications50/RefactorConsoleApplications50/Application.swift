@@ -36,13 +36,15 @@ class Application {
         for application in subApplications {
             description += "\n\t\(application.command) - \(application.description)"
         }
-        return getDataFromUser(description: description)
+        
+        return UserDataProvider.string(description)
+        //        return getDataFromUser(description: description)
     }
     
 }
 
-func getDataFromUser(description: String) -> String {
-    print(description)
-    return readLine() ?? ""
-}
+//func getDataFromUser(description: String) -> String {
+//    print(description)
+//    return readLine() ?? ""
+//}
 
