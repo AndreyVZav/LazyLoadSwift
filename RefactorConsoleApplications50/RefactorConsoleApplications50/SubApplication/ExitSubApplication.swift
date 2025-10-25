@@ -17,7 +17,7 @@ class ExitSubApplication: SubApplication {
     //    override var command: String { "q" }
     //    override var description: String { "выйти из приложения" }
     
-    override func run() {
+    override func runAction() -> SubApplicationActionRESULT {
         exit(0)
     }
 }

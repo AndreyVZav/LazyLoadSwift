@@ -5,6 +5,11 @@
 //  Created by Андрей Завадский on 20.10.2025.
 //
 
+enum SubApplicationActionRESULT {
+    case resume
+    case exit
+}
+
 class SubApplication {
     
     let command: String
@@ -22,13 +27,19 @@ class SubApplication {
             print(wellcomeMessage)
             
             while true {
+                let result = runAction()
                 
-                print("")
+                if result == .exit {
+                    return
+                }
+                
                 print("---------------------------------------------------------")
                 print("")
             }
         }
         
-    
+    func runAction() -> SubApplicationActionRESULT {
+        .resume
+    }
     
 }

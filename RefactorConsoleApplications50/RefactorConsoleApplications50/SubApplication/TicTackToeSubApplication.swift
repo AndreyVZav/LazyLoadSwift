@@ -24,23 +24,23 @@ class TicTackToeSubApplication: SubApplication {
     )
     private var field = [[String]]()
     
-    override func run() {
-        print("Добро пожаловать в подпрограмму крестики нолики")
-        while true {
+    override func runAction() -> SubApplicationActionRESULT{
+//        print("Добро пожаловать в подпрограмму крестики нолики")
+        
             let player1Name = getDataFromUser(description: "Введите имя первого игрока")
             guard player1Name.count != 0 else {
                 print("Вы ввели неверное имя первого игрока")
-                continue
+                return .resume
             }
             let player2Name = getDataFromUser(description: "Введите имя второго игрока")
             guard player2Name.count != 0 else {
                 print("Вы ввели неверное имя второго игрока")
-                continue
+                return .resume
             }
             let fieldSize = getDataFromUser(description: "Введите размер игрового поля")
             guard let fieldSize = Int(fieldSize), fieldSize > 0 else {
                 print("Вы ввели неверный размер игрового поля")
-                continue
+                return .resume
             }
             
             field = [[String]]()
@@ -85,11 +85,10 @@ class TicTackToeSubApplication: SubApplication {
             }
             
             let shouldStartNewGame = getDataFromUser(description: "Если хотите начать новую игру, введите - да")
-            if shouldStartNewGame != "да" {
-                return
-            }
+        
+        return shouldStartNewGame == "да" ? .resume : .exit
             
-        }
+        
     }
     
     private func checkPlayerWon() -> String? {

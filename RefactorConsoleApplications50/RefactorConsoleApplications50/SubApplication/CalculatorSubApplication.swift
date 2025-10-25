@@ -18,25 +18,21 @@ class CalculatorSubApplication: SubApplication {
     
     private var history: [String] = []
     
-    override func run() {
-        print("Добро пожаловать в подпрограмму калькулятор.")
-        
-        while true {
-            let action = getDataFromUser(description: "Что вы хотите сделать: c - расчет примера. h - просмотр истории. q - закрыть калькулятор.")
-            switch action {
-            case "c":
-                calculate()
-            case "q":
-                return
-            case "h":
-                showHistory()
-            default:
-                print("недопустимое действие")
-            }
-            print("")
-            print("---------------------------------------------------------")
-            print("")
+    override func runAction() -> SubApplicationActionRESULT {
+        //       print("Добро пожаловать в подпрограмму калькулятор.")
+        let action = getDataFromUser(description: "Что вы хотите сделать: c - расчет примера. h - просмотр истории. q - закрыть калькулятор.")
+        switch action {
+        case "c":
+            calculate()
+        case "q":
+            return .exit
+        case "h":
+            showHistory()
+        default:
+            print("недопустимое действие")
         }
+        return .resume
+        
     }
     
     private func showHistory() {
